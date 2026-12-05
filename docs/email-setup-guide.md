@@ -83,7 +83,6 @@ Create or update `api/.env.local`:
 ```bash
 # Resend Email Configuration
 RESEND_API_KEY=re_your_api_key_here
-RESEND_WEBHOOK_SECRET=whsec_your_webhook_secret_here
 
 # Email Settings
 RESEND_FROM_EMAIL=noreply@scholarshipmanage.com.com
@@ -103,7 +102,6 @@ For Railway, Vercel, or other hosting:
 
 ```bash
 RESEND_API_KEY=re_your_production_api_key
-RESEND_WEBHOOK_SECRET=whsec_your_webhook_secret
 RESEND_FROM_EMAIL=noreply@yourscholarships.com
 RESEND_FROM_NAME=Scholarshipmanage
 APP_URL=https://yourscholarships.com
@@ -203,39 +201,9 @@ Error:
 - **Cause:** Using unverified domain in `RESEND_FROM_EMAIL`
 - **Solution:** Use `yourverifieddomain.com` or `onboarding@resend.dev` (dev only)
 
-## Step 6: Configure Webhook (Optional)
+## Step 6: Email Delivery Tracking
 
-Webhooks allow you to track email delivery status.
-
-### In Resend Dashboard
-
-1. Navigate to **Webhooks**
-2. Click **Add Endpoint**
-3. Enter your webhook URL:
-
-   ```
-   https://yourscholarships.com/api/webhooks/resend
-   ```
-
-4. Select events to track:
-   - ✓ email.sent
-   - ✓ email.delivered
-   - ✓ email.bounced
-   - ✓ email.complained
-5. Copy the webhook secret
-6. Add to environment variables:
-
-   ```
-   RESEND_WEBHOOK_SECRET=whsec_abc123...
-   ```
-
-### Webhook Implementation
-
-The webhook handler is already implemented in:
-
-- [api/src/routes/webhooks.routes.ts](../api/src/routes/webhooks.routes.ts)
-- [api/src/controllers/webhooks.controller.ts](../api/src/controllers/webhooks.controller.ts)
-- [api/src/services/webhooks.service.ts](../api/src/services/webhooks.service.ts)
+The API does not receive Resend webhook events. Outbound email can be configured independently.
 
 ## Step 7: Production Checklist
 

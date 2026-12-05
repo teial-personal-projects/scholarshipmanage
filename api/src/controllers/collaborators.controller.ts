@@ -84,7 +84,7 @@ export const createCollaborator = asyncHandler(async (req: Request, res: Respons
     }
     httpResponse.validationError(
       res,
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
     );
     return;
   }
@@ -136,7 +136,7 @@ export const updateCollaborator = asyncHandler(async (req: Request, res: Respons
     }
     httpResponse.validationError(
       res,
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
     );
     return;
   }

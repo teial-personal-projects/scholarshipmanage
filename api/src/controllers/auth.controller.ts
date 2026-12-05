@@ -29,7 +29,7 @@ export const register = asyncHandler(async (req: Request, res: Response) => {
   
   if (!validationResult.success) {
     throw new AppError(
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', '),
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', '),
       400
     );
   }
@@ -100,7 +100,7 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
   
   if (!validationResult.success) {
     throw new AppError(
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', '),
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', '),
       400
     );
   }
@@ -177,7 +177,7 @@ export const refresh = asyncHandler(async (req: Request, res: Response) => {
   
   if (!validationResult.success) {
     throw new AppError(
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', '),
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', '),
       400
     );
   }

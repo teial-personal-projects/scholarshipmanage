@@ -175,7 +175,6 @@ API variables live in `api/.env.local`:
 | `SUPABASE_ANON_KEY` | Supabase anon key, useful for selected API flows |
 | `SUPABASE_SERVICE_ROLE_KEY` | Backend service-role key; keep secret |
 | `RESEND_API_KEY` | Resend API key for transactional email |
-| `RESEND_WEBHOOK_SECRET` | Resend webhook signing secret |
 | `RESEND_FROM_EMAIL` | Verified sender address |
 | `RESEND_FROM_NAME` | Sender display name |
 | `CRON_SECRET` | Secret used to protect cron endpoints |

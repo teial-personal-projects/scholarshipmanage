@@ -62,7 +62,7 @@ export const createRecommendation = asyncHandler(async (req: Request, res: Respo
   if (!validationResult.success) {
     httpResponse.validationError(
       res,
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
     );
     return;
   }
@@ -130,7 +130,7 @@ export const updateRecommendation = asyncHandler(async (req: Request, res: Respo
   if (!validationResult.success) {
     httpResponse.validationError(
       res,
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
     );
     return;
   }

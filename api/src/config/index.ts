@@ -76,7 +76,6 @@ interface Config {
   };
   resend: {
     apiKey: string;
-    webhookSecret: string;
     fromEmail: string;
     fromName: string;
   };
@@ -96,7 +95,6 @@ export const config: Config = {
   },
   resend: {
     apiKey: process.env.RESEND_API_KEY || '',
-    webhookSecret: process.env.RESEND_WEBHOOK_SECRET || '',
     fromEmail: process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
     fromName: process.env.RESEND_FROM_NAME || 'Scholarship Manage',
   },

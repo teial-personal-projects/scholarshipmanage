@@ -70,7 +70,7 @@ export const createCollaboration = asyncHandler(async (req: Request, res: Respon
   if (!validationResult.success) {
     httpResponse.validationError(
       res,
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
     );
     return;
   }
@@ -138,7 +138,7 @@ export const updateCollaboration = asyncHandler(async (req: Request, res: Respon
   if (!validationResult.success) {
     httpResponse.validationError(
       res,
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
     );
     return;
   }

@@ -50,14 +50,10 @@ const router = createBrowserRouter([
   { path: '/resources', element: <AppShell><ProtectedRoute><ScholarshipResources /></ProtectedRoute></AppShell> },
   { path: '/collaborator/dashboard', element: <AppShell><ProtectedRoute><CollaboratorDashboard /></ProtectedRoute></AppShell> },
   { path: '/', element: <AppShell><Navigate to="/dashboard" replace /></AppShell> },
-], {
-  future: {
-    v7_relativeSplatPath: true,
-  },
-});
+]);
 
 function App() {
-  return <RouterProvider router={router} future={{ v7_startTransition: true }} />;
+  return <RouterProvider router={router} />;
 }
 
 export default App;
