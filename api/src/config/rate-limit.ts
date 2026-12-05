@@ -51,7 +51,6 @@ const DEFAULT_REQUEST_LIMITS = {
   LIST_OPERATIONS: 50,
   GENERAL_API: 150,
   PUBLIC_ENDPOINTS: 60,
-  WEBHOOK: 100,
 } as const;
 
 const getRequestLimit = (
@@ -112,8 +111,6 @@ export const RequestLimits = {
   /** Public endpoints per 15 minutes */
   PUBLIC_ENDPOINTS: getRequestLimit('RATE_LIMIT_PUBLIC_ENDPOINTS', DEFAULT_REQUEST_LIMITS.PUBLIC_ENDPOINTS),
 
-  /** Webhook requests per 15 minutes */
-  WEBHOOK: getRequestLimit('RATE_LIMIT_WEBHOOK', DEFAULT_REQUEST_LIMITS.WEBHOOK),
 } as const;
 
 /**
@@ -344,29 +341,6 @@ export const publicEndpointLimiter = rateLimit({
   message: RateLimitMessages.general,
 });
 
-/**
- * Webhook Rate Limiter
- * For incoming webhooks from external services
- * 100 requests per 15 minutes
- */
-export const webhookLimiter = rateLimit({
-  ...createBaseConfig(),
-  windowMs: RateLimitWindows.FIFTEEN_MINUTES,
-  max: RequestLimits.WEBHOOK,
-  message: 'Webhook rate limit exceeded',
-  // Use custom key generator for webhooks (by IP or webhook signature)
-  keyGenerator: (req) => {
-    // Try to use webhook signature/ID if available
-    const webhookId = req.headers['x-webhook-id'];
-    if (webhookId) {
-      return String(webhookId);
-    }
-    // Fallback to IP address using ipKeyGenerator for proper IPv6 handling
-    // /56 subnet for IPv6 addresses (default) to prevent subnet bypass attacks
-    const ip = req.ip || req.socket.remoteAddress || 'unknown';
-    return ipKeyGenerator(ip, 56);
-  },
-});
 
 /**
  * Development/Testing: Bypass rate limiter

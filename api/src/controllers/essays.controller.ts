@@ -64,7 +64,7 @@ export const createEssay = asyncHandler(async (req: Request, res: Response) => {
   if (!validationResult.success) {
     httpResponse.validationError(
       res,
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
     );
     return;
   }
@@ -126,7 +126,7 @@ export const updateEssay = asyncHandler(async (req: Request, res: Response) => {
   if (!validationResult.success) {
     httpResponse.validationError(
       res,
-      validationResult.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
+      validationResult.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ')
     );
     return;
   }
