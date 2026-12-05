@@ -295,6 +295,36 @@ describe('GridView', () => {
     expect(screen.getAllByText('Hyundai').length).toBeGreaterThan(0);
   });
 
+  it('shows scholarship and application links in grid rows and mobile cards', () => {
+    renderGrid([
+      makeApplication({
+        scholarshipName: 'Linked Scholarship',
+        orgWebsite: 'scholarships.example.org/opportunity',
+        applicationLink: 'https://apply.example.org/form',
+      }),
+    ]);
+
+    const scholarshipLinks = screen.getAllByRole('link', {
+      name: 'Scholarship page for Linked Scholarship',
+    });
+    const applicationLinks = screen.getAllByRole('link', {
+      name: 'Application site for Linked Scholarship',
+    });
+
+    expect(scholarshipLinks).toHaveLength(2);
+    expect(applicationLinks).toHaveLength(2);
+    expect(scholarshipLinks[0]).toHaveAttribute('href', 'https://scholarships.example.org/opportunity');
+    expect(applicationLinks[0]).toHaveAttribute('href', 'https://apply.example.org/form');
+    expect(scholarshipLinks[0]).toHaveAttribute('target', '_blank');
+    expect(applicationLinks[0]).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('does not show resource links when an application has no URLs', () => {
+    renderGrid([makeApplication({ scholarshipName: 'Unlinked Scholarship' })]);
+
+    expect(screen.queryByRole('link', { name: /Unlinked Scholarship/ })).not.toBeInTheDocument();
+  });
+
   it('shows delete controls when deletion is available', () => {
     renderGrid([
       makeApplication({
