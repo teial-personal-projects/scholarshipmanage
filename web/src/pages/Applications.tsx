@@ -5,6 +5,7 @@ import { apiGet, apiDelete } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 import type { ApplicationResponse } from '@scholarshipmanage/shared';
 import { useToastHelpers } from '../utils/toast';
+import ApplicationResourceLinks from '../components/ApplicationResourceLinks';
 
 function getStatusClasses(status: string) {
   switch (status) {
@@ -229,7 +230,10 @@ function Applications() {
                     <tbody>
                       {paginatedApplications.map((app) => (
                         <tr key={app.id} className="table-row" onClick={() => navigate(`/applications/${app.id}`)}>
-                          <td className="table-td font-medium text-brand-700">{app.scholarshipName}</td>
+                          <td className="table-td font-medium text-brand-700">
+                            {app.scholarshipName}
+                            <ApplicationResourceLinks application={app} />
+                          </td>
                           <td className="table-td text-gray-600">{app.organization || '-'}</td>
                           <td className="table-td"><span className={getStatusClasses(app.status)}>{app.status}</span></td>
                           <td className="table-td text-gray-700">{app.dueDate ? new Date(app.dueDate).toLocaleDateString() : '-'}</td>
@@ -253,6 +257,7 @@ function Applications() {
                         <div className="flex-1 min-w-0">
                           <p className="font-bold text-gray-800 truncate">{app.scholarshipName}</p>
                           {app.organization && <p className="text-sm text-gray-600 mt-0.5">{app.organization}</p>}
+                          <ApplicationResourceLinks application={app} />
                         </div>
                         <span className={getStatusClasses(app.status)}>{app.status}</span>
                       </div>

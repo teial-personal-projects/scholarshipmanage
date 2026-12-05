@@ -11,6 +11,7 @@ import { applicationNeedsAction } from '../utils/needsAction';
 import { formatDateNoTimezone, parseDateOnlyToLocalDate } from '../utils/date';
 import { downloadApplicationsCsv } from '../utils/applicationCsv';
 import { useToastHelpers } from '../utils/toast';
+import ApplicationResourceLinks from './ApplicationResourceLinks';
 
 interface GridViewProps {
   applications: ApplicationResponse[];
@@ -593,6 +594,7 @@ export default function GridView({ applications, onApplicationOpen, onDelete, fi
                               {organizationLabel}
                             </span>
                           )}
+                          <ApplicationResourceLinks application={application} />
                         </div>
                       </td>
                       <td className="px-4 py-1.5">
@@ -710,6 +712,9 @@ export default function GridView({ applications, onApplicationOpen, onDelete, fi
                       </div>
                     )}
                   </button>
+                  <div className="px-3 pb-2 empty:hidden">
+                    <ApplicationResourceLinks application={application} />
+                  </div>
                   <div className="flex items-center justify-end gap-2 border-t border-gray-100 px-3 py-2">
                     <button
                       type="button"

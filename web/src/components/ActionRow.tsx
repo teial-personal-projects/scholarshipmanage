@@ -16,6 +16,7 @@ import { formatMinimumAwardAmount } from '../utils/award';
 import { getApplicationOrganizationLabel } from '../utils/applicationOrganization';
 import { getPendingWorkChips } from '../utils/pendingWork';
 import { useToastHelpers } from '../utils/toast';
+import ApplicationResourceLinks from './ApplicationResourceLinks';
 
 interface ActionRowProps {
   application: ApplicationResponse;
@@ -114,6 +115,7 @@ export default function ActionRow({ application, onOpen, onDelete }: ActionRowPr
             {organizationLabel && (
               <p className="truncate text-[11px] font-medium leading-3 text-gray-500">{organizationLabel}</p>
             )}
+            <ApplicationResourceLinks application={application} />
             <p className="text-xs font-semibold text-brand-700">{minimumAwardAmount}</p>
           </div>
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-amber-200 bg-amber-50 text-amber-700 shrink-0">
