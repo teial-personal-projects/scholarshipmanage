@@ -118,7 +118,7 @@ services, and uses the Supabase service-role client for data access.
 
 ## Prerequisites
 
-- Node.js 20 or newer.
+- Node.js 20.19+ on the 20.x line, or Node.js 22.12+.
 - npm 10 or newer.
 - A Supabase project for authentication and PostgreSQL.
 - Redis for shared production rate-limit counters, unless deploying a single API
