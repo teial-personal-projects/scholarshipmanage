@@ -8,7 +8,7 @@ import {
   type UserProfile,
 } from '@scholarshipmanage/shared';
 import { apiGet, apiDelete } from '../services/api';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/auth-context';
 import ActionFeed from '../components/ActionFeed';
 import ActionRow from '../components/ActionRow';
 import ApplicationPanel from '../components/ApplicationPanel';

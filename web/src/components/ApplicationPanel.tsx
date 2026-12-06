@@ -14,7 +14,7 @@ import {
 } from '@scholarshipmanage/shared';
 
 import { ApplicationFormSections } from './ApplicationFormSections';
-import type { ApplicationFormValues } from './ApplicationFormSections';
+import type { ApplicationFormValues } from './application-form-values';
 import ApplicationWorkItemsSection from './ApplicationWorkItemsSection';
 import {
   createBlankEssayDraft,

@@ -10,8 +10,8 @@ import {
   type EssayResponse,
 } from '@scholarshipmanage/shared';
 import { useToastHelpers } from '../utils/toast';
-import { ApplicationFormSections, EMPTY_FORM_VALUES } from './ApplicationFormSections';
-import type { ApplicationFormValues } from './ApplicationFormSections';
+import { ApplicationFormSections } from './ApplicationFormSections';
+import { EMPTY_FORM_VALUES, type ApplicationFormValues } from './application-form-values';
 import ApplicationWorkItemsSection from './ApplicationWorkItemsSection';
 import {
   createBlankEssayDraft,
