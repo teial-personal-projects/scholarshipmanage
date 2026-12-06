@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { apiGet, apiPost } from '../services/api';
 import { useToastHelpers } from '../utils/toast';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/auth-context';
 import { formatDateNoTimezone } from '../utils/date';
 
 interface InviteDetails {

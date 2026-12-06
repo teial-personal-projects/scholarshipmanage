@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SquarePen, Trash2 } from 'lucide-react';
 import { apiGet, apiDelete } from '../services/api';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/auth-context';
 import type { ApplicationResponse } from '@scholarshipmanage/shared';
 import { useToastHelpers } from '../utils/toast';
 import ApplicationResourceLinks from '../components/ApplicationResourceLinks';

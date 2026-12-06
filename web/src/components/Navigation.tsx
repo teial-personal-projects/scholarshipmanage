@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { DollarSign, LayoutDashboard, LibraryBig, UserRound, UsersRound, type LucideIcon } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/auth-context';
 import { useToastHelpers } from '../utils/toast';
 
 export function Navigation() {

@@ -27,4 +27,9 @@ export default [
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
+  {
+    // Testing Library helpers do not participate in Vite Fast Refresh.
+    files: ['src/test/helpers/render.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ];

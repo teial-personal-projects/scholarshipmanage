@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { ExternalLink, Tag } from 'lucide-react';
 import { apiGet } from '../services/api';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/auth-context';
 import { useToastHelpers } from '../utils/toast';
 
 interface ScholarshipResource {

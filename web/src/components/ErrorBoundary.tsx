@@ -1,4 +1,4 @@
-import React, { Component, type ReactNode, type ErrorInfo } from 'react';
+import { Component, type ReactNode, type ErrorInfo } from 'react';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -87,11 +87,4 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
     return children;
   }
-}
-
-export function useErrorHandler(): (error: Error) => void {
-  const [, setError] = React.useState<Error | null>(null);
-  return React.useCallback((error: Error) => {
-    setError(() => { throw error; });
-  }, []);
 }
